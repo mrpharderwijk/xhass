@@ -1,0 +1,17 @@
+import { ReactElement } from 'react'
+type ThermometerIconProps = {
+  className?: string
+  dataTestId?: string
+}
+
+export function ThermometerIcon({ className, dataTestId }: ThermometerIconProps): ReactElement {
+  return (
+    <svg viewBox="0 0 64 64" className={className} data-testid={dataTestId ?? 'thermometer-icon'}>
+    	<circle cx="32" cy="42" r="4" fill="#ef4444"/>
+    	<path d="M32,28.5v13" fill="none" stroke="#ef4444" strokeLinecap="round" strokeMiterlimit="10" strokeWidth="2">
+    		<animateTransform attributeName="transform" type="translate" values="0 0; 0 1; 0 0" dur="1s" repeatCount="indefinite"/>
+    	</path>
+    	<path d="M39,41.9a7,7,0,1,1-14,0,7.12,7.12,0,0,1,3-5.83v-17a4,4,0,1,1,8,0v17A7.12,7.12,0,0,1,39,41.9ZM32.5,25h3m-3-4h3m-3,8h3" fill="none" stroke="#e5e7eb" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"/>
+    </svg>
+  )
+}

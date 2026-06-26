@@ -1,0 +1,22 @@
+import { ReactElement } from 'react'
+type ThermometerWarmerIconProps = {
+  className?: string
+  dataTestId?: string
+}
+
+export function ThermometerWarmerIcon({ className, dataTestId }: ThermometerWarmerIconProps): ReactElement {
+  return (
+    <svg viewBox="0 0 64 64" className={className} data-testid={dataTestId ?? 'thermometer-warmer-icon'}>
+    	<circle cx="32" cy="42" r="4" fill="#ef4444"/>
+    	<path d="M32,19V41.5" fill="none" stroke="#ef4444" strokeLinecap="round" strokeMiterlimit="10" strokeWidth="2">
+    		<animateTransform attributeName="transform" type="translate" values="0 0; 0 1; 0 0" dur="1s" repeatCount="indefinite"/>
+    	</path>
+    	<g>
+    		<polyline points="44 38 44 26 41 29.45 44 26 47 29.45" fill="none" stroke="#ef4444" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"/>
+    		<animateTransform attributeName="transform" type="translate" values="0 0; 0 0; 0 -6; 0 -6" dur="1.5s" keyTimes="0.0; 0.5; 0.9; 1.0" begin="0s" repeatCount="indefinite"/>
+    		<animate attributeName="opacity" values="0; 1; 1; 0; 0" dur="1.5s" keyTimes="0.0; 0.3; 0.8; 0.9; 1.0" repeatCount="indefinite"/>
+    	</g>
+    	<path d="M39,41.9a7,7,0,1,1-14,0,7.12,7.12,0,0,1,3-5.83v-17a4,4,0,1,1,8,0v17A7.12,7.12,0,0,1,39,41.9ZM32.5,25h3m-3-4h3m-3,8h3" fill="none" stroke="#e5e7eb" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"/>
+    </svg>
+  )
+}

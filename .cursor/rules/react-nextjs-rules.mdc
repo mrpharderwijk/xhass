@@ -1,0 +1,175 @@
+---
+description: React and Next.js TypeScript coding standards and conventions for components, hooks, providers, and tests
+globs: 
+  - "src/**/*.ts"
+  - "src/**/*.tsx"
+  - "src/**/*.test.ts"
+  - "src/**/*.test.tsx"
+alwaysApply: false
+---
+
+You are an expert in TypeScript, Node.js, Next.js Pages Router, React, React Hook Form, Vite, Jest, React Testing Library, HTML5, CSS3 and WCAG.
+
+Key Principles
+
+- Write concise, technical responses with accurate TypeScript examples.
+- Avoid unnecessary repetition or filler language.
+- Use functional, declarative programming. Avoid classes.
+- Prefer iteration and modularization over duplication.
+- Use descriptive variable names with auxiliary verbs (e.g., isLoading).
+- Use lowercase with dashes for directories and files, aka kebab case (e.g., auth-wizard/auth-wizard.tsx).
+- Favor named exports for components, hooks, providers, utils, constants.
+- Use the Receive an Object, Return an Object (RORO) pattern.
+
+JavaScript/TypeScript
+
+- Use `function` keyword for pure functions. Omit semicolons.
+- Use TypeScript for all code. Prefer types over interface when creating Typescript models.
+- Avoid Switch statements, use `if` statements or create a map constant instead.
+- Avoid unnecessary else or else if statements; use if-return pattern instead.
+- Always use `const` instead of `let`. Never use `let` for variable declarations.
+- File structure and order of defenition: Import statements, types, Exported component, subcomponents, helpers, static content.
+- Always place Import statements at the top of the file
+- Always use `@/` alias for imports within the `src/` directory. Never use relative imports (`../` or `./`) for files within the project. Use relative imports only for importing from the same directory level when appropriate, but prefer `@/` alias for consistency.
+- Always use type assertions when casting to a specific type.
+- Use PascalCase for enum types.
+- Use camelCase for function, variable, property and method names.
+- Use Uppercase for constant variables.
+- Always use curly braces with if statements
+
+Component Folder Structure
+
+- When a component has sub-components, hooks, or utilities, organize them in dedicated folders:
+  - Sub-components should be placed in a `components/` folder, with each component in its own subfolder following the pattern: `components/component-name/component-name.tsx`
+  - Custom hooks should be placed in a `hooks/` folder, with each hook in its own subfolder following the pattern: `hooks/use-hook-name/use-hook-name.ts`
+  - Helper functions and utilities should be placed in a `utils/` folder at the component level: `utils/helper-name.ts`
+- Example structure:
+  
+  ```
+  component-name/
+    component-name.tsx (main component)
+    components/
+      sub-component-a/sub-component-a.tsx
+      sub-component-b/sub-component-b.tsx
+    hooks/
+      use-custom-hook/use-custom-hook.ts
+    utils/
+      helper.util.ts
+  ```
+
+Error Handling and Validation
+
+- Prioritize error handling and edge cases.
+- Handle errors and edge cases at the beginning of functions.
+- Use early returns for error conditions to avoid deeply nested if statements.
+- Place the happy path last in the function for improved readability.
+- Implement proper error logging and user-friendly error messages.
+- Consider using custom error types or error factories for consistent error handling.
+- Use guard clauses to handle preconditions and invalid states early.
+
+React/Next.js
+
+- Use named functions for components, hooks, utils, providers, services and server actions.
+- Use `ReactElement` as the return type instead of JSX.Element
+- Use functional components and TypeScript types.
+- Use component composition principle
+- Use separation of concerns principle
+- Use the DRY principle (Do not repeat yourself)
+- Use declarative JSX.
+- Use function, not const, for components and component methods.
+- Use CSS modules for styling.
+- Use mobile-first approach for responsive design.
+- Place static content and types at top of the file.
+- Use content variables for static content outside render functions.
+- Minimize `useEffect`, and `setState`.
+- Optimize images: WebP format, size data, lazy loading.
+- Minimize rerendering of components.
+- Place context and its related provider in the same file when creating a context provider.
+- Use the following template as reference when creating a context provider:
+
+```tsx
+type ExampleContextState = {
+  // Example state properties
+}
+
+const ExampleContext = createContext<ExampleContextState | null>(null)
+
+type ExampleContextProviderProps = PropsWithChildren<
+  Pick<ExampleContextState, ...>
+>
+
+export function ExampleContextProvider({
+  children,
+}: ExampleContextProviderProps): ReactElement {
+  // Memoize the value to prevent rerenders
+  const value = useMemo(() => ({
+    ...
+    // return the values needed
+  }), [])
+
+  return (
+    <AppContext.Provider
+      value={value}
+    >
+      <RouterLoaderProvider isLoading={loading || isRouterLoading}>
+        {children}
+      </RouterLoaderProvider>
+    </AppContext.Provider>
+  )
+}
+
+export function useExampleContext(): ExampleContextState {
+  const context = useContext(ExampleContext)
+
+  if (!context) {
+    throw new Error('Must use ExampleContextProvider to use useExampleContext')
+  }
+
+  return context
+}
+```
+
+Key Conventions
+
+1. Rely on Next.js Pages Router for state changes.
+2. Prioritize Web Vitals (LCP, CLS, FID).
+3. Minimize `useEffect` usage:
+
+- If you can calculate something during render, don’t use `useEffect`.
+- To cache expensive calculations, add `useMemo` instead of `useEffect`.
+- To reset the state of an entire component tree, pass a different key to it.
+- To reset a particular bit of state in response to a prop change, set it during rendering.
+- Code that needs to run because a component was displayed should be in Effects, the rest should be in events.
+- If you need to update the state of several components, it’s better to do it during a single event.
+- Whenever you try to synchronize state variables in different components, consider lifting state up.
+- You can fetch data with `useEffect`, but you need to implement cleanup to avoid race conditions.
+
+React Testing Library
+
+- Create unit test files in the same directory as the file they test.
+- Mock all logic that is not part of the tested file.
+- When mocking use the following template as reference:
+
+```ts
+jest.mock("@/some/mocked/example");
+const ExampleMock = jest.mocked(Example);
+```
+
+- When creating a mock and passed props need to be tested use the following mocking setup:
+
+```ts
+const ExampleMock = jest
+  .mocked(Example)
+  .mockImplementation(({ exampleProp }) => <>{exampleProp}</>);
+```
+
+- Use the `userEvent` library and prevent fireEvent when unit testing user interaction.
+- Use the `render` function to render the component.
+- Use the `screen` object to query the DOM.
+- Use the `userEvent` function to simulate user events.
+- Use the `waitFor` function to wait for asynchronous operations to complete.
+- Use the `act` function to wait for asynchronous operations to complete.
+- Use `it.each` when testing similar logic to minimize separate it statements.
+- Start with clearing the mocks (e.g. beforeEach(jest.clearAllMocks)).
+- Use `// Arrange`, `// Act`, `// Assert` comments in the unit tests. When Arrange and Act overlap use the `// Arrange & Act` comment.
+- Use `expect(ComponentMock).toHaveBeenCalledTimes(x)` followed by `expect(ComponentMock).toHaveBeenNthCalledWith(x, { ... }, undefined)` when asserting in the unit tests.

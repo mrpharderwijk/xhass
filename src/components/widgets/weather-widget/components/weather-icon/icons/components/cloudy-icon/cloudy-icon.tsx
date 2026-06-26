@@ -1,0 +1,16 @@
+import { ReactElement } from 'react'
+type CloudyIconProps = {
+  className?: string
+  dataTestId?: string
+}
+
+export function CloudyIcon({ className, dataTestId }: CloudyIconProps): ReactElement {
+  return (
+    <svg viewBox="0 0 64 64" className={className} data-testid={dataTestId ?? 'cloudy-icon'}>
+    	<g>
+    		<path d="M46.5,31.5l-.32,0a10.49,10.49,0,0,0-19.11-8,7,7,0,0,0-10.57,6,7.21,7.21,0,0,0,.1,1.14A7.5,7.5,0,0,0,18,45.5a4.19,4.19,0,0,0,.5,0v0h28a7,7,0,0,0,0-14Z" fill="none" stroke="#e5e7eb" strokeLinejoin="round" strokeWidth="3"/>
+    		<animateTransform attributeName="transform" type="translate" values="-3 0; 3 0; -3 0" dur="7s" repeatCount="indefinite"/>
+    	</g>
+    </svg>
+  )
+}

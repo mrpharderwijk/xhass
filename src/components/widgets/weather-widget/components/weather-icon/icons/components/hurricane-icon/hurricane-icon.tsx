@@ -1,0 +1,16 @@
+import { ReactElement } from 'react'
+type HurricaneIconProps = {
+  className?: string
+  dataTestId?: string
+}
+
+export function HurricaneIcon({ className, dataTestId }: HurricaneIconProps): ReactElement {
+  return (
+    <svg viewBox="0 0 64 64" className={className} data-testid={dataTestId ?? 'hurricane-icon'}>
+    	<g>
+    		<path d="M43,32A11,11,0,1,1,32,21,11,11,0,0,1,43,32ZM25,14.61l-.48,1a33.68,33.68,0,0,0-3.42,17.82h0M39,49.39l.48-1a33.68,33.68,0,0,0,3.42-17.82h0" fill="none" stroke="#d1d5db" strokeLinecap="round" strokeMiterlimit="10" strokeWidth="3"/>
+    		<animateTransform attributeName="transform" type="rotate" values="360 32 32; 0 32 32" dur="1s" repeatCount="indefinite"/>
+    	</g>
+    </svg>
+  )
+}
